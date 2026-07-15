@@ -1,0 +1,77 @@
+﻿@model PersonalFinance.Web.Models.ExpenseViewModel
+@{
+    ViewData["Title"] = "Edit Expense";
+}
+
+<div class="container mt-4" style="max-width: 650px;">
+    <div class="card shadow-sm">
+        <div class="card-header bg-secondary text-white">
+            <h4 class="mb-0">Edit Expense</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="ExistingReceiptPath" />
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold">Title</label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Amount" class="form-label fw-semibold">Amount ($)</label>
+                        <input asp-for="Amount" type="number" step="0.01" class="form-control" />
+                        <span asp-validation-for="Amount" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Date" class="form-label fw-semibold">Date</label>
+                        <input asp-for="Date" type="date" class="form-control" />
+                        <span asp-validation-for="Date" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="CategoryId" class="form-label fw-semibold">Category</label>
+                        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-select"></select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Notes" class="form-label fw-semibold">Notes (Optional)</label>
+                    <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
+                    <span asp-validation-for="Notes" class="text-danger"></span>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ExistingReceiptPath))
+                {
+                    <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
+                        <span>Current Upload: <strong>Receipt File Uploaded</strong></span>
+                        <a href="@Model.ExistingReceiptPath" target="_blank" class="btn btn-sm btn-outline-primary">View Current File</a>
+                    </div>
+                }
+
+                <div class="mb-4">
+                    <label asp-for="ReceiptFile" class="form-label fw-semibold">Replace Receipt Image (Optional - JPG/PNG only)</label>
+                    <input asp-for="ReceiptFile" type="file" class="form-control" accept=".jpg,.jpeg,.png" />
+                    <span asp-validation-for="ReceiptFile" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between border-top pt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-success">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

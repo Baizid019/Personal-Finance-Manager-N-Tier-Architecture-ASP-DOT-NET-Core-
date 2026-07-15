@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="PersonalFinance.Data/PersonalFinance.Data.csproj" />
+  <Project Path="PersonalFinance.Repository/PersonalFinance.Repository.csproj" />
+  <Project Path="PersonalFinance.Service/PersonalFinance.Service.csproj" />
+  <Project Path="PersonalFinance.Web/PersonalFinance.Web.csproj" />
+</Solution>
